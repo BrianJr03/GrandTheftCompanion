@@ -2,7 +2,7 @@
 
 Operating notes for Claude in this repo. Global rules in `~/.claude/CLAUDE.md` apply (American English, no em dashes, short comments, git safety, other sessions). Session history lives in `context.md` (gitignored).
 
-Project procedures are skills in `.claude/skills/`: `ship-it`, `hotfix`, `install` (debug or release on the Thor), `ci-install`, `sprite-label` ("4 Sprite X to NewName"), `launch-gta-v` ("launch GTA V Gamehub").
+Release commands (`ship-it`, `hotfix-it`, `install-release`) are global skills driven by the `## Release` block below and `.claude/release.md`. Project skills in `.claude/skills/`: `ci-install`, `sprite-label` ("4 Sprite X to NewName"), `launch-gta-v` ("launch GTA V Gamehub").
 
 ## Session-continuity protocol
 
@@ -36,8 +36,8 @@ Project procedures are skills in `.claude/skills/`: `ship-it`, `hotfix`, `instal
 
 - **Terse, direct updates between tool calls.** One sentence per update: what changed and what's next.
 - **Commit after each coherent piece of work.** Several small commits over one omnibus. When the user says "commit", "push" or "don't push yet", follow it literally.
-- **Install after any UI-affecting change** so the user can look at it (`install` skill; ask debug vs release, default debug).
-- **Screencap the bottom display** to verify layout instead of guessing (see `install` skill), then read the PNG.
+- **Install after any UI-affecting change** so the user can look at it (`install-release`; ask debug vs release, default debug). This is a standing yes: installing a **debug** build on the Thor after a UI change needs no further ask, for the squad too. Release builds still ask.
+- **Screencap the bottom display** to verify layout instead of guessing (see `.claude/release.md`, Install release), then read the PNG.
 - **Pull the ASI log** when debugging: `<game dir>/ThorBridge.log` (adb-readable, the folder is on shared storage).
 - **No destructive git ops without warning:** `git reset --hard`, deleted tags, etc. need an explicit nod.
 
@@ -221,6 +221,14 @@ tripped us up once — don't give the context a separate scratch buffer.
 - Version: `versionName` and `versionCode` (+1 every release) in `app/build.gradle.kts`; the tag `v<versionName>` fires the release.
 - Written at release time (`ship-it`), not per commit. A hotfix never edits it.
 - Special rule: if a release changes `asi/` or `asi-v/`, its first bullet is a `NOTE:` telling players to grab the new `.asi` files (see `ship-it`).
+
+## Release
+
+- Ships from: `main`, directly. Full procedures for ship it, hotfix and install: `.claude/release.md`.
+- Cut: tag push (`git tag v<version> && git push origin v<version>` fires the signed release in `.github/workflows/build.yml`).
+- Version: `versionName` and `versionCode` (+1 every release) in `app/build.gradle.kts`; ask major, minor or patch.
+- Hotfix: local build plus `gh release upload v<ver> <file> --clobber` (APK as `GTC-release.apk`, ASIs as `ThorBridge.asi` / `ThorBridgeV.asi`); never tags, never edits notes.
+- Install: app id `jr.brian.thorhud` (debug `jr.brian.thorhud.debug`), activity `.MainActivity`, Thor serial `114202`. Release signing from `CLAUDE.local.md`.
 
 ## Release / CI / signing
 
