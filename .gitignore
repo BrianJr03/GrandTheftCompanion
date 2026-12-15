@@ -30,11 +30,15 @@ __pycache__/
 # the engineering .md files at the top level of docs/ stay private.
 docs/*.md
 
-# Claude operating notes + session-continuity scratchpad. Both local
-# only — not part of the public repo.
-CLAUDE.md
+# Session-continuity scratchpad for Claude. Local
+# only, not part of the public repo.
 context.md
 
 # Per-task scratch dir (session handoff notes, calibration samples,
 # etc). Local only.
 claude/
+
+# Claude Code: CLAUDE.md and .claude/ are tracked; local state stays out
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
