@@ -14,8 +14,8 @@ description: Build and install ThorHUD on the Thor (serial 114202). Use after an
    ```
 3. **Release** (R8 + resource shrink, slower; the reason to pick it is proving the shipped build still works, since R8 can hide bugs):
    ```sh
-   KEYSTORE_PATH=~/keystores/GrandTheftCompanion-release.jks \
-   KEYSTORE_PASSWORD="$(cat ~/keystores/GrandTheftCompanion-release.password)" \
+   KEYSTORE_PATH="<keystore path from CLAUDE.local.md>" \
+   KEYSTORE_PASSWORD="$(cat "<password file from CLAUDE.local.md>")" \
    ./gradlew :app:assembleRelease && \
    adb -s 114202 install -r app/build/outputs/apk/release/app-release.apk && \
    adb -s 114202 shell am start -n jr.brian.thorhud/.MainActivity

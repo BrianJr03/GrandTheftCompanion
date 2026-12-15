@@ -226,7 +226,7 @@ tripped us up once — don't give the context a separate scratch buffer.
 
 - `main` is the only branch. Tag `v*` triggers a signed release build via `.github/workflows/build.yml` (also builds the ASIs on every push/PR). Leave it alone. `build-apks.yml` is for dev sideloads only (`ci-install`) and never creates a release or tag.
 - Secrets: `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`. Set them with `gh secret set NAME --repo ... < file` (stdin redirect, **not** `--body -`, which sets the literal string `-`). Base64 the keystore with `base64 -i file | tr -d '\n' > tmp`.
-- Keystore: `~/keystores/GrandTheftCompanion-release.jks`, password in `~/keystores/GrandTheftCompanion-release.password`. Lose either and every user has to uninstall before updating.
+- Keystore and its password file: paths in `CLAUDE.local.md` (machine-specific, not committed). Lose either and every user has to uninstall before updating.
 - Release asset names: `GTC-release.apk`, `ThorBridge.asi`, `ThorBridgeV.asi`.
 
 ## Device notes (AYN Thor)

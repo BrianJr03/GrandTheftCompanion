@@ -15,8 +15,8 @@ Ask: **newest or a specific tag?** Default newest (`git tag -l --sort=-v:refname
 
 - **APK:**
   ```sh
-  KEYSTORE_PATH=~/keystores/GrandTheftCompanion-release.jks \
-  KEYSTORE_PASSWORD="$(cat ~/keystores/GrandTheftCompanion-release.password)" \
+  KEYSTORE_PATH="<keystore path from CLAUDE.local.md>" \
+  KEYSTORE_PASSWORD="$(cat "<password file from CLAUDE.local.md>")" \
   ./gradlew :app:assembleRelease
   ```
   Upload it as `GTC-release.apk` (the release's expected name, not `app-release.apk`).
